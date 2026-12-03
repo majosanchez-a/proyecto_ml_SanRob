@@ -1,5 +1,7 @@
 ﻿# Detector de SMS spam con Machine Learning
 
+**Autora:** María José Sánchez (GitHub: majosanchez-a)
+
 Programa en Python que lee un mensaje SMS y decide si es spam o legítimo (ham).
 Se entrenó con 5,169 mensajes ya etiquetados (653 spam y 4,516 ham) del dataset público
 SMS Spam Collection (UCI). El modelo final es Naive Bayes sobre conteo de palabras.
@@ -27,3 +29,4 @@ Con una partición 80/20 el F1 es 0.9249. Las cifras pueden variar un poco segú
 
 ## Documentación
 Limitaciones, riesgos éticos y uso responsable: `docs/documentacion_tecnica.md`
+
