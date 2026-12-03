@@ -87,3 +87,15 @@ Un detector de spam puede equivocarse de dos maneras y cada error daña de forma
 - **Época:** el dataset se creó en 2011 (se publicó en UCI en 2012) con mensajes anteriores. Desde entonces cambió la forma de comunicarse y la forma en que se hacen los fraudes, y el modelo no conoce los fraudes actuales. No se probó con spam reciente.
 - **Idioma y origen:** todos los mensajes están en inglés y se recopilaron principalmente en el Reino Unido y Singapur. El modelo podría tener dificultades para identificar spam en español, sobre todo por las expresiones y abreviaciones que se usan hoy. No se probó con mensajes en español.
 - **Consecuencia:** los errores podrían ser más frecuentes con mensajes distintos a los de entrenamiento. Esto no se midió, es una limitación conocida y no un resultado.
+
+### 7.4 Qué error es más grave
+
+El falso negativo. Si el modelo deja pasar un mensaje fraudulento, el usuario podría confiar en él y terminar perdiendo dinero o exponiendo su información personal. Un falso positivo también tiene un costo (7.1), pero es más fácil de corregir si el mensaje queda disponible para revisarlo. Por eso el recall de la clase spam (0.9127 en el modelo seleccionado, el más alto de los seis) pesa en la selección del modelo junto con el F1.
+
+### 7.5 Personas afectadas
+
+Cualquier persona que reciba SMS. Los más expuestos son los adultos mayores y quienes dependen de notificaciones bancarias, médicas o laborales, porque un error puede hacerles perder un aviso importante o creer un fraude.
+
+### 7.6 Control humano recomendado
+
+Los mensajes que el modelo marque como spam no deben eliminarse automáticamente. Deben ir a una carpeta de spam donde el usuario pueda revisarlos y decidir si el modelo se equivocó. El modelo ayuda a filtrar, pero la decisión final sobre un mensaje la toma la persona.
