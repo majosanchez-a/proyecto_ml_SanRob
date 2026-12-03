@@ -10,7 +10,7 @@ Los mensajes SMS no deseados (spam) llegan con ofertas, premios falsos o intento
 - **Procedencia:** UCI indica que los mensajes spam se extrajeron del sitio Grumbletext (foro del Reino Unido) y que los legítimos vienen sobre todo del NUS SMS Corpus, de estudiantes en Singapur que sabían que sus mensajes serían públicos.
 - **Tamaño:** UCI declara 5,574 mensajes. Nuestra lectura del archivo cargó 5,572 filas; la diferencia de 2 no se investigó. Tras quitar 403 duplicados quedaron **5,169 mensajes: 653 spam (12.6 %) y 4,516 ham (87.4 %)**.
 - **Columnas del CSV limpio:** `etiqueta` (ham o spam), `texto`, `spam` (0 o 1, la variable objetivo), `longitud` y `n_palabras`. El modelo solo usa `texto` para predecir y `spam` como respuesta. `etiqueta` repite la respuesta y no se usa, para evitar fuga de información.
-- **Datos personales:** son mensajes reales. En los resultados vimos nombres propios dentro de algunos mensajes. No se anonimizó nada ni se agregaron datos.
+- **Datos personales:** son mensajes reales. Se vieron nombres propios dentro de algunos mensajes, y 356 de los 5,169 mensajes contienen secuencias de 10 o más dígitos seguidos (355 son spam y 1 es legítimo); algunas podrían ser números de teléfono, pero no se revisaron una por una. No se anonimizó nada ni se agregaron datos: se usó el conjunto público con su licencia y el modelo solo usa la columna `texto`.
 
 ## 3. Preparación
 - Se leyó el archivo original (texto separado por tabuladores, sin encabezado).
