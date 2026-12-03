@@ -67,3 +67,23 @@ TF-IDF empeoró a los dos modelos. No se probó por qué.
 - **Suposiciones:** el modelo cuenta palabras e ignora su orden, y las etiquetas se toman como verdad sin revisarlas.
 - **Evaluación:** todas las métricas salen de un solo conjunto de datos; no hay prueba con mensajes de otra fuente.
 
+
+## 7. Riesgos éticos y sesgo
+
+Un detector de spam puede equivocarse de dos maneras y cada error daña de forma distinta. Con validación cruzada de 5 pliegues, el modelo final (Naive Bayes + conteo) produjo 19 falsos positivos y 57 falsos negativos (sección 5).
+
+### 7.1 Falsos positivos: mensajes legítimos marcados como spam
+
+- **Qué se midió:** 19 de 4,516 mensajes legítimos (0.42 %) se marcaron como spam.
+- **Riesgo:** perder información importante sin darse cuenta. Por ejemplo (caso hipotético, no está en el dataset), si el banco envía una alerta sobre un movimiento que la persona no reconoce y el modelo la marca como spam, la persona podría no enterarse a tiempo.
+
+### 7.2 Falsos negativos: spam que no se detectó
+
+- **Qué se midió:** 57 de 653 mensajes spam (8.7 %) no se detectaron.
+- **Riesgo:** poner en riesgo al usuario. Si recibe un mensaje de fraude que el modelo dejó pasar, puede creer que es confiable, entrar a un enlace o compartir información personal y terminar siendo víctima de una estafa.
+
+### 7.3 Sesgo y límites de los datos
+
+- **Época:** el dataset se creó en 2011 (se publicó en UCI en 2012) con mensajes anteriores. Desde entonces cambió la forma de comunicarse y la forma en que se hacen los fraudes, y el modelo no conoce los fraudes actuales. No se probó con spam reciente.
+- **Idioma y origen:** todos los mensajes están en inglés y se recopilaron principalmente en el Reino Unido y Singapur. El modelo podría tener dificultades para identificar spam en español, sobre todo por las expresiones y abreviaciones que se usan hoy. No se probó con mensajes en español.
+- **Consecuencia:** los errores podrían ser más frecuentes con mensajes distintos a los de entrenamiento. Esto no se midió, es una limitación conocida y no un resultado.
