@@ -99,3 +99,40 @@ Cualquier persona que reciba SMS. Los más expuestos son los adultos mayores y q
 ### 7.6 Control humano recomendado
 
 Los mensajes que el modelo marque como spam no deben eliminarse automáticamente. Deben ir a una carpeta de spam donde el usuario pueda revisarlos y decidir si el modelo se equivocó. El modelo ayuda a filtrar, pero la decisión final sobre un mensaje la toma la persona.
+
+## 8. Uso responsable
+
+**Para qué sí debe usarse:**
+- Como apoyo para filtrar SMS en inglés parecidos a los del dataset, enviando los mensajes marcados como spam a una carpeta que una persona pueda revisar.
+- Como ejemplo de un flujo completo de Machine Learning reproducible.
+
+**Para qué no debe usarse:**
+- No debe eliminar mensajes automáticamente (ver 7.6).
+- No debe ser la única defensa contra el fraude: en la validación cruzada deja pasar el 8.7 % del spam (57 de 653).
+- No debe interpretarse un resultado "HAM" como garantía de que el mensaje es seguro.
+- No debe usarse con mensajes en español ni contra fraudes recientes sin volver a entrenarlo y evaluarlo, porque no se probó con ellos.
+
+**Quién es responsable:** la persona o la organización que decida usar el modelo es responsable de las decisiones que se tomen con sus resultados; el modelo solo sugiere una clasificación y puede equivocarse. Las autoras son responsables de documentar sus límites, como se hace en las secciones 6 y 7.
+
+## 9. Trabajo futuro
+
+1. **Reentrenar y evaluar con mensajes recientes y en español.** Es la prioridad más alta porque el dataset se creó en 2011 y es solo en inglés (7.3); sin esto, el modelo no es confiable para mensajes de hoy.
+2. **Reducir los falsos negativos.** Probar cambiar el umbral de decisión del modelo para subir el recall de la clase spam y medir cuántos falsos positivos adicionales cuesta, porque el falso negativo es el error más grave (7.4).
+3. **Vigilar cuándo el modelo se desactualiza.** Revisar cada cierto tiempo los mensajes que los usuarios corrijan en la carpeta de spam (7.6) y reentrenar cuando aumenten los errores.
+
+## 10. Reproducción
+
+**En local (Windows, PowerShell):**
+
+    git clone https://github.com/majosanchez-a/proyecto_ml_SanRob.git
+    cd proyecto_ml_SanRob
+    python -m venv venv
+    .\venv\Scripts\Activate.ps1
+    pip install -r requirements.txt
+    python -m src.prueba_rapida
+
+El último comando compara los seis modelos con validación cruzada de 5 pliegues y muestra la tabla.
+
+**En Colab:** [Abrir en Colab](https://colab.research.google.com/github/majosanchez-a/proyecto_ml_SanRob/blob/main/notebooks/proyecto_final.ipynb) y ejecutar con "Ejecutar todo". Se necesita una cuenta de Google.
+
+**Resultado esperado:** F1 de la clase spam = 0.9401 en validación cruzada de 5 pliegues.
