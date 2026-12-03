@@ -21,7 +21,7 @@ SMS Spam Collection (UCI). El modelo final es Naive Bayes sobre conteo de palabr
 Compara seis modelos con validación cruzada de 5 pliegues y muestra la tabla.
 
 ## Ejecutar en Colab
-Cuaderno: (el enlace se agrega al terminar el cuaderno)
+Cuaderno: [Abrir en Colab](https://colab.research.google.com/github/majosanchez-a/proyecto_ml_SanRob/blob/main/notebooks/proyecto_final.ipynb)
 
 ## Resultado
 Validación cruzada de 5 pliegues, clase spam: F1 = 0.9401 (precisión 0.9694, recall 0.9127).
