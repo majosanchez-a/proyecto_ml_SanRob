@@ -1,6 +1,6 @@
 ﻿# Detector de SMS spam con Machine Learning
 
-**Autora:** María José Sánchez (GitHub: majosanchez-a)
+**Autoras:** María José Sánchez (GitHub: majosanchez-a) y Julia Robledo Esparza (GitHub: juliarob888)
 
 Programa en Python que lee un mensaje SMS y decide si es spam o legítimo (ham).
 Se entrenó con 5,169 mensajes ya etiquetados (653 spam y 4,516 ham) del dataset público
