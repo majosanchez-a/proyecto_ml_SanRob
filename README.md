@@ -22,6 +22,7 @@ Compara seis modelos con validación cruzada de 5 pliegues y muestra la tabla.
 
 ## Ejecutar en Colab
 Cuaderno: [Abrir en Colab](https://colab.research.google.com/github/majosanchez-a/proyecto_ml_SanRob/blob/main/notebooks/proyecto_final.ipynb)
+
 Demo en vivo (Gradio): [Abrir en Colab](https://colab.research.google.com/github/majosanchez-a/proyecto_ml_SanRob/blob/main/notebooks/demo.ipynb)
 
 ## Resultado
