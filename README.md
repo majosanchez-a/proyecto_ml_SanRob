@@ -9,7 +9,7 @@ SMS Spam Collection (UCI). El modelo final es Naive Bayes sobre conteo de palabr
 ## Estructura
 - `data/`: datos limpios (`datos_limpios.csv`)
 - `src/`: código reutilizable (`datos.py`, `modelo.py`, `evaluacion.py`, `prueba_rapida.py`)
-- `notebooks/`: cuaderno de Colab (`proyecto_final.ipynb`)
+- `notebooks/`: cuaderno de Colab (`proyecto_final.ipynb`) y demo en vivo (`demo.ipynb`)
 - `docs/`: documentación técnica y presentación
 - `requirements.txt`: librerías con versión fija
 
@@ -22,6 +22,7 @@ Compara seis modelos con validación cruzada de 5 pliegues y muestra la tabla.
 
 ## Ejecutar en Colab
 Cuaderno: [Abrir en Colab](https://colab.research.google.com/github/majosanchez-a/proyecto_ml_SanRob/blob/main/notebooks/proyecto_final.ipynb)
+Demo en vivo (Gradio): [Abrir en Colab](https://colab.research.google.com/github/majosanchez-a/proyecto_ml_SanRob/blob/main/notebooks/demo.ipynb)
 
 ## Resultado
 Validación cruzada de 5 pliegues, clase spam: F1 = 0.9401 (precisión 0.9694, recall 0.9127).

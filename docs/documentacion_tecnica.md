@@ -63,7 +63,7 @@ TF-IDF empeoró a los dos modelos. No se probó por qué.
 - **Errores:** 57 falsos negativos (8.7 % del spam, no detectado) y 19 falsos positivos (0.42 % de los mensajes legítimos, marcados como spam).
 - **Spam que se escapa** (ejemplos, texto truncado): "FreeMsg Hey there darling it's been 3 week's now and no word back! I'd like some fun you up for it still?...", "Did you hear about the new "Divorce Barbie"? It comes with all of Ken's stuff!" y "Will u meet ur dream partner soon? Is ur career off 2 a flyng start? 2 find out free, txt HORO...". Los dos primeros suenan a conversación personal o a chiste, con pocas palabras de oferta. El tercero sí menciona "free" y "txt" y aun así se escapó, así que esa explicación no sirve para los tres. No se comprobó ninguna causa.
 - **Legítimos marcados como spam** (ejemplos): "No calls..messages..missed calls", "Finally the match heading towards draw as your prediction." y "Fighting with the world is easy, u either win or lose bt fightng with some1 who is close to u is dificult if u los..." (texto truncado). Los dos primeros son cortos y el tercero es largo, una frase motivacional, así que no se encontró un rasgo común. Para el primero, una posible causa es que palabras como "call" aparecen mucho en el spam de entrenamiento. No se comprobó.
-- **Datos que el modelo no vio:** el conjunto está en inglés y los archivos son de 2011. No se probó con mensajes en español ni recientes; es probable que rinda peor, pero no se midió.
+- **Datos que el modelo no vio:** el conjunto está en inglés y los archivos son de 2011. No se probó con mensajes en español ni recientes; es probable que rinda peor, pero no se midió. La demo (`notebooks/demo.ipynb`) acepta mensajes en español porque los traduce al inglés con un modelo de Hugging Face antes de clasificarlos; esa combinación (traducción más clasificador) no se evaluó, así que no hay ninguna métrica para español.
 - **Suposiciones:** el modelo cuenta palabras e ignora su orden, y las etiquetas se toman como verdad sin revisarlas.
 - **Evaluación:** todas las métricas salen de un solo conjunto de datos; no hay prueba con mensajes de otra fuente.
 
@@ -85,7 +85,7 @@ Un detector de spam puede equivocarse de dos maneras y cada error daña de forma
 ### 7.3 Sesgo y límites de los datos
 
 - **Época:** el dataset se creó en 2011 (se publicó en UCI en 2012) con mensajes anteriores. Desde entonces cambió la forma de comunicarse y la forma en que se hacen los fraudes, y el modelo no conoce los fraudes actuales. No se probó con spam reciente.
-- **Idioma y origen:** todos los mensajes están en inglés y se recopilaron principalmente en el Reino Unido y Singapur. El modelo podría tener dificultades para identificar spam en español, sobre todo por las expresiones y abreviaciones que se usan hoy. No se probó con mensajes en español.
+- **Idioma y origen:** todos los mensajes están en inglés y se recopilaron principalmente en el Reino Unido y Singapur. El modelo podría tener dificultades para identificar spam en español, sobre todo por las expresiones y abreviaciones que se usan hoy. No se probó con mensajes en español: la demo los traduce al inglés antes de clasificar, pero ni la traducción ni el resultado se midieron, y una mala traducción puede cambiar la predicción.
 - **Consecuencia:** los errores podrían ser más frecuentes con mensajes distintos a los de entrenamiento. Esto no se midió, es una limitación conocida y no un resultado.
 
 ### 7.4 Qué error es más grave
@@ -110,7 +110,7 @@ Los mensajes que el modelo marque como spam no deben eliminarse automáticamente
 - No debe eliminar mensajes automáticamente (ver 7.6).
 - No debe ser la única defensa contra el fraude: en la validación cruzada deja pasar el 8.7 % del spam (57 de 653).
 - No debe interpretarse un resultado "HAM" como garantía de que el mensaje es seguro.
-- No debe usarse con mensajes en español ni contra fraudes recientes sin volver a entrenarlo y evaluarlo, porque no se probó con ellos.
+- No debe usarse con mensajes en español ni contra fraudes recientes sin volver a entrenarlo y evaluarlo, porque no se probó con ellos. La opción de español de la demo es solo una muestra: traduce al inglés y no tiene una métrica que la respalde.
 
 **Quién es responsable:** la persona o la organización que decida usar el modelo es responsable de las decisiones que se tomen con sus resultados; el modelo solo sugiere una clasificación y puede equivocarse. Las autoras son responsables de documentar sus límites, como se hace en las secciones 6 y 7.
 
@@ -134,5 +134,7 @@ Los mensajes que el modelo marque como spam no deben eliminarse automáticamente
 El último comando compara los seis modelos con validación cruzada de 5 pliegues y muestra la tabla.
 
 **En Colab:** [Abrir en Colab](https://colab.research.google.com/github/majosanchez-a/proyecto_ml_SanRob/blob/main/notebooks/proyecto_final.ipynb) y ejecutar con "Ejecutar todo". Se necesita una cuenta de Google.
+
+**Demostración en vivo:** [Abrir la demo en Colab](https://colab.research.google.com/github/majosanchez-a/proyecto_ml_SanRob/blob/main/notebooks/demo.ipynb) (`notebooks/demo.ipynb`). Entrena el modelo seleccionado y abre una aplicación con Gradio para clasificar un SMS en inglés o español. Con "Ejecutar todo" descarga un modelo de traducción de unos 300 MB, así que la primera ejecución tarda más.
 
 **Resultado esperado:** F1 de la clase spam = 0.9401 en validación cruzada de 5 pliegues.
