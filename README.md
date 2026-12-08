@@ -33,4 +33,4 @@ Con una partición 80/20 el F1 es 0.9249. Las cifras pueden variar un poco segú
 Limitaciones, riesgos éticos y uso responsable: `docs/documentacion_tecnica.md`
 
 
-Para ejecutar el cuaderno se necesita una cuenta de Google. El cuaderno clona este repositorio y tarda menos de un minuto en correr completo.
+Para ejecutar el cuaderno se necesita una cuenta de Google. El cuaderno clona este repositorio y tarda alrededor de un minuto en correr completo.
